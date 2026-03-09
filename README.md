@@ -28,13 +28,10 @@ Swipe in a circular motion on the spinner to make it spin. The spinner decelerat
 
 ## Setup
 
-1. Download the widget files from the [Releases](https://github.com/QuadraKev/qk-fidget-spinner/releases) page.
-2. Copy files into your iCUE widgets directory (typically `C:\Program Files\Corsair\Corsair iCUE5 Software\widgets`):
-   - `QKFidgetSpinner.html` and `QKFidgetSpinner_translation.json` into `widgets\`
-   - `qk-fidget-spinner.svg` into `widgets\images\`
+1. Download the ZIP file from the [Releases](https://github.com/QuadraKev/qk-fidget-spinner/releases) page.
+2. Extract its contents into your iCUE widgets directory (typically `C:\Program Files\Corsair\Corsair iCUE5 Software\widgets`).
 3. Restart iCUE for the new widget to appear in the widget picker.
 4. Add the widget to your Xeneon Edge dashboard in iCUE.
-5. Swipe on the spinner to make it spin.
 
 ---
 
@@ -43,6 +40,7 @@ Swipe in a circular motion on the spinner to make it spin. The spinner decelerat
 | Setting | Description |
 |---------|-------------|
 | **Number of Arms** | Spinner arm count (2-6) |
+| **Friction** | How quickly the spinner slows down (10-100%) |
 | **Text Color** | Color for RPM display text |
 | **Accent Color** | Color for the spinner body |
 | **Background Color** | Widget background color |

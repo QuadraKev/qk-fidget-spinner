@@ -16,6 +16,9 @@
     <meta name="x-icue-property" content="armCount"
         data-label="tr('Number of Arms')" data-type="slider"
         data-default="3" data-min="2" data-max="6" data-step="1">
+    <meta name="x-icue-property" content="frictionLevel"
+        data-label="tr('Friction')" data-type="slider"
+        data-default="50" data-min="10" data-max="100" data-step="1" unit-label="%">
 
     <!-- Properties: Group 2 - Appearance (DP-mapped) -->
     <meta name="x-icue-property" content="textColor"
@@ -33,7 +36,7 @@
     [
         {
             "title": "tr('QK Fidget Spinner')",
-            "properties": ["armCount"]
+            "properties": ["armCount", "frictionLevel"]
         },
         {
             "title": "tr('Appearance')",
@@ -94,13 +97,11 @@
             font-family: 'BebasNeuePro-SemiExpBold', 'Segoe UI', sans-serif;
             font-size: 4vh;
             color: var(--text-color);
-            opacity: 0.3;
         }
 
         .rpm-display .value {
             font-size: 6vh;
             color: var(--accent-color);
-            opacity: 0.5;
         }
 
         .hint {
@@ -109,7 +110,7 @@
             left: 50%;
             transform: translateX(-50%);
             font-size: 2.5vh;
-            opacity: 0.15;
+            color: var(--text-color);
             letter-spacing: 0.1vw;
             white-space: nowrap;
         }
@@ -141,8 +142,6 @@
     </div>
 
     <script>
-    'use strict';
-
     const canvas = document.getElementById('spinner-canvas');
     const ctx = canvas.getContext('2d');
     const container = document.getElementById('container');
@@ -158,7 +157,7 @@
     // Physics state
     let angle = 0;           // radians
     let angVel = 0;          // rad/s
-    const friction = 0.985;  // per frame deceleration
+    let friction = 0.985;    // per frame multiplier (0% = 1.0 no loss, 100% = 0.90 fast stop)
     const minVel = 0.001;    // threshold to stop
 
     // Touch tracking
@@ -300,15 +299,18 @@
     }
 
     function update() {
-        if (Math.abs(angVel) > minVel) {
-            angle += angVel * (1 / 60);
-            angVel *= friction;
+        // Only apply physics when not being dragged
+        if (!touchStart) {
+            if (Math.abs(angVel) > minVel) {
+                angle += angVel * (1 / 60);
+                angVel *= friction;
 
-            // Keep angle in reasonable range
-            if (angle > Math.PI * 200) angle -= Math.PI * 200;
-            if (angle < -Math.PI * 200) angle += Math.PI * 200;
-        } else {
-            angVel = 0;
+                // Keep angle in reasonable range
+                if (angle > Math.PI * 200) angle -= Math.PI * 200;
+                if (angle < -Math.PI * 200) angle += Math.PI * 200;
+            } else {
+                angVel = 0;
+            }
         }
 
         // Update RPM display
@@ -324,7 +326,7 @@
         touchStart = { x, y };
         lastAngle = getAngleFromCenter(x, y);
         lastTime = performance.now();
-        angVel = 0; // stop current spin
+        angVel = 0;
     }
 
     function onPointerMove(x, y) {
@@ -340,12 +342,14 @@
 
         const now = performance.now();
         const dt = (now - lastTime) / 1000;
-        if (dt > 0) {
-            angVel = delta / dt;
+        if (dt > 0.005) {
+            // Smooth velocity with exponential moving average to avoid spikes
+            const instantVel = delta / dt;
+            angVel = angVel * 0.6 + instantVel * 0.4;
+            lastTime = now;
         }
 
         lastAngle = newAngle;
-        lastTime = now;
     }
 
     function onPointerUp() {
@@ -358,9 +362,9 @@
             hintEl.classList.add('hidden');
         }
 
-        // Clamp max velocity for reasonable behavior
-        if (angVel > 100) angVel = 100;
-        if (angVel < -100) angVel = -100;
+        // Clamp max velocity
+        if (angVel > 80) angVel = 80;
+        if (angVel < -80) angVel = -80;
     }
 
     // Touch events
@@ -413,6 +417,8 @@
                 document.documentElement.style.setProperty('--widget-opacity', 1 - (transparency / 100));
             if (typeof armCount !== 'undefined')
                 cfg.arms = armCount;
+            if (typeof frictionLevel !== 'undefined')
+                friction = 1 - (frictionLevel / 100) * 0.025;
         } catch (e) {}
     }
 
@@ -424,18 +430,19 @@
 
     window.addEventListener('resize', resize);
 
-    var iCUE_initialized = false;
-    var icueEvents = {
-        onICUEInitialized: function() {
-            iCUE_initialized = true;
-            onInit();
-        },
-        onDataUpdated: function() {
-            readSettings();
-        }
+    icueEvents = {
+        "onICUEInitialized": onInit,
+        "onDataUpdated": readSettings
     };
 
-    if (typeof iCUE_initialized === 'undefined') { onInit(); }
+    if (typeof iCUE_initialized !== 'undefined' && iCUE_initialized) {
+        onInit();
+    }
+
+    // Fallback for standalone testing (outside iCUE)
+    if (typeof iCUE_initialized === 'undefined') {
+        onInit();
+    }
     </script>
 </body>
 </html>
