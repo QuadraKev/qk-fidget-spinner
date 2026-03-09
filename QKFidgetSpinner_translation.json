@@ -1,0 +1,57 @@
+{
+    "en": {},
+    "de": {
+        "QK Fidget Spinner": "QK Fidget Spinner",
+        "Number of Arms": "Anzahl der Arme",
+        "Appearance": "Erscheinungsbild",
+        "Text Color": "Textfarbe",
+        "Accent Color": "Akzentfarbe",
+        "Background Color": "Hintergrundfarbe",
+        "Transparency": "Transparenz"
+    },
+    "es": {
+        "QK Fidget Spinner": "QK Fidget Spinner",
+        "Number of Arms": "Numero de Brazos",
+        "Appearance": "Apariencia",
+        "Text Color": "Color de Texto",
+        "Accent Color": "Color de Acento",
+        "Background Color": "Color de Fondo",
+        "Transparency": "Transparencia"
+    },
+    "fr": {
+        "QK Fidget Spinner": "QK Fidget Spinner",
+        "Number of Arms": "Nombre de Bras",
+        "Appearance": "Apparence",
+        "Text Color": "Couleur du Texte",
+        "Accent Color": "Couleur d'Accent",
+        "Background Color": "Couleur de Fond",
+        "Transparency": "Transparence"
+    },
+    "ja": {
+        "QK Fidget Spinner": "QK Fidget Spinner",
+        "Number of Arms": "アームの数",
+        "Appearance": "外観",
+        "Text Color": "テキストカラー",
+        "Accent Color": "アクセントカラー",
+        "Background Color": "背景色",
+        "Transparency": "透明度"
+    },
+    "ko": {
+        "QK Fidget Spinner": "QK Fidget Spinner",
+        "Number of Arms": "팔 수",
+        "Appearance": "외관",
+        "Text Color": "텍스트 색상",
+        "Accent Color": "강조 색상",
+        "Background Color": "배경 색상",
+        "Transparency": "투명도"
+    },
+    "zh_CN": {
+        "QK Fidget Spinner": "QK Fidget Spinner",
+        "Number of Arms": "臂数",
+        "Appearance": "外观",
+        "Text Color": "文本颜色",
+        "Accent Color": "强调颜色",
+        "Background Color": "背景颜色",
+        "Transparency": "透明度"
+    }
+}
